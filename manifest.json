@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Console Copy",
+  "version": "1.1",
+  "description": "Cmd+Shift+Y copies all console logs to clipboard",
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "commands": {
+    "copy-console": {
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },
+      "description": "Copy console logs to clipboard"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["intercept.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
